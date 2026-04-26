@@ -1,0 +1,6 @@
+@FoodDelivery.Estoque.Worker_HostAddress = http://localhost:5197
+
+GET {{FoodDelivery.Estoque.Worker_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

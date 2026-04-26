@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="FoodDelivery.Estoque.Worker/3-FoodDelivery.Estoque.Worker.csproj" />
+  <Project Path="FoodDelivery.Pedido.API/1-FoodDelivery.Pedido.API.csproj" />
+  <Project Path="FoodDelivery.Shared/2-FoodDelivery.Shared.csproj" />
+</Solution>
