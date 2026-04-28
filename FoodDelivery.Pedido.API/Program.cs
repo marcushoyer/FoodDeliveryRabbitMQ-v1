@@ -73,7 +73,7 @@ using (var scope = app.Services.CreateScope())
 }
 
 // Ativação dos Dashboards de Monitoramento (Descomente se já resolveu o erro de DLL)
-// app.UseHealthCheckConfiguration();
+app.UseHealthCheckConfiguration();
 
 app.UseHttpsRedirection();
 app.UseAuthorization();

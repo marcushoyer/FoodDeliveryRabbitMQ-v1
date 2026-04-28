@@ -12,6 +12,13 @@ public static class HealthCheckConfig
 {
     public static void AddHealthCheckConfiguration(this IServiceCollection services, IConfiguration configuration)
     {
+        // 1. Pegamos a connection string do seu appsettings.json
+        var connectionString = configuration.GetConnectionString("DefaultConnection");
+        if (String.IsNullOrEmpty(connectionString))
+        {
+            throw new InvalidOperationException("A connection string para o PostgreSQL não foi encontrada.");
+        }
+
         services.AddHealthChecks()
             .AddRabbitMQ(
                 sp =>
@@ -25,7 +32,14 @@ public static class HealthCheckConfig
                     };
                     return factory.CreateConnectionAsync();
                 },
-                name: "RabbitMQ");
+                name: "RabbitMQ",
+                tags: new[] { "messaging" })
+
+            // 2. ADICIONE ESTA LINHA PARA O BANCO DE DADOS
+            .AddNpgSql(
+                connectionString,
+                name: "PostgreSQL",
+                tags: new[] { "db", "data" });
 
         services.AddHealthChecksUI(setup =>
         {
